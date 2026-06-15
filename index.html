@@ -129,6 +129,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
@@ -138,6 +140,9 @@ body {
   background-color: var(--color-white);
   line-height: 1.7;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
 }
 
 img {
@@ -1947,12 +1952,17 @@ body { -webkit-font-smoothing: antialiased; }
 /* ==========================================================================
    MOBILE-FIRST POLISH (≤768 / ≤480)
    ========================================================================== */
+/* Stop long unbreakable strings (emails, phone, URLs) forcing width */
+.contact-row__value, .footer__link, .testimonial__text, .service-card__desc,
+.hero__subtitle, .section-header__desc, p { overflow-wrap: break-word; word-wrap: break-word; }
+
 @media (max-width: 768px) {
   body { font-size: 16px; }
   .hero { min-height: 92vh; }
   .hero__title { font-size: clamp(2.1rem, 8.5vw, 2.9rem); line-height: 1.12; }
   .hero__subtitle { font-size: 1rem; }
   .section-header { margin-bottom: var(--space-8); }
+  .section, .section--lg { padding: var(--space-16) 0; }
 
   /* Larger, friendlier tap targets */
   .btn { padding: 14px 22px; }
@@ -1970,11 +1980,41 @@ body { -webkit-font-smoothing: antialiased; }
   .about-media { height: auto !important; }
   .about-media__main { position: static !important; width: 100% !important; height: 280px !important; }
   .about-media__badge { position: static !important; width: auto !important; margin: -32px 16px 0 auto !important; display: inline-block; }
+
+  /* Corporate callout: stack so the 220px body never overflows narrow screens */
+  .callout { flex-direction: column; align-items: flex-start; padding: var(--space-6); gap: var(--space-4); text-align: left; }
+  .callout__body { min-width: 0; }
+  .callout .btn { width: 100%; }
+
+  /* Section header rows (Team / Journal): let the button drop full-width */
+  #experts .reveal > a.btn, #journal .reveal > a.btn { width: 100%; }
+
+  /* Forms never overflow their card */
+  .form-card { padding: var(--space-6); max-width: 100%; }
+  .form-row { grid-template-columns: 1fr; }
+  input[type="date"].form-input { -webkit-appearance: none; appearance: none; }
+}
+
+@media (max-width: 600px) {
+  /* Team cards: full-width, photo on top — one clean column on phones */
+  .grid-4 { grid-template-columns: 1fr; }
+  .doctor-card__photo-wrap { aspect-ratio: 16/10; }
+  .doctor-card__mono { font-size: 64px; }
+  /* Stats stay two-up so the band doesn't get too tall */
+  .section .grid-4.stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 480px) {
-  .hero__title { font-size: 2.15rem; }
-  .stat-card { padding: var(--space-5); }
+  .container { padding-left: 18px; padding-right: 18px; }
+  .hero__title { font-size: 2.05rem; }
+  .hero__content { padding-left: 18px; padding-right: 18px; }
+  .stat-card { padding: var(--space-5) var(--space-2); }
+  .stat-card__number { font-size: 2.4rem; }
+  .quote-banner { padding: var(--space-12) var(--space-5); }
+  .quote-banner__text { font-size: 1.45rem; }
+  .btn--lg { font-size: 0.95rem; padding: 15px 20px; }
+  /* Keep the CTA phone button from overflowing at 320px */
+  .btn { white-space: normal; }
 }
 
   </style>
@@ -2331,7 +2371,7 @@ body { -webkit-font-smoothing: antialiased; }
     <!-- ===================== STATS ===================== -->
     <section class="section" style="background:linear-gradient(135deg,#0A2C36 0%,#103D4A 60%,#155E6B 100%);padding:64px 0;">
       <div class="container">
-        <div class="grid grid-4">
+        <div class="grid grid-4 stats-grid">
           <div class="stat-card reveal"><div class="stat-card__number" data-count="2500" data-suffix="+">2500+</div><div class="stat-card__label" style="color:rgba(255,255,255,0.72);">Wellness Journeys</div></div>
           <div class="stat-card reveal"><div class="stat-card__number" data-count="12" data-suffix="+">12+</div><div class="stat-card__label" style="color:rgba(255,255,255,0.72);">Signature Services</div></div>
           <div class="stat-card reveal"><div class="stat-card__number" data-count="8" data-suffix="+">8+</div><div class="stat-card__label" style="color:rgba(255,255,255,0.72);">Expert Practitioners</div></div>
